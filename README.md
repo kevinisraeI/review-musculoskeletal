@@ -4,7 +4,7 @@ Bank soal latihan Modul Muskuloskeletal FK UISU: 400 soal unik (termasuk 33 soal
 
 Isi:
 - **Latihan per topik**: 12 topik, dari anatomi sampai farmakologi dan kelainan kongenital.
-- **Soal ujian 2023**: 91 soal yang keluar di ujian Modul Muskuloskeletal angkatan 2023, bisa dikerjakan berurutan dengan pembahasan atau sebagai ujian 109 menit. Tiap soal juga ada di topiknya dengan label "Ujian 2023".
+- **Soal ujian 2023**: 91 soal yang keluar di ujian Modul Muskuloskeletal angkatan 2023, dikerjakan sebagai latihan acak (10, 20, 50, atau semua soal) dengan pembahasan langsung, atau sebagai ujian 109 menit dengan urutan acak. Tiap soal juga ada di topiknya dengan label "Ujian 2023".
 - **Soal acak**: 10, 20, 50, atau semua soal, dengan pembahasan langsung setelah menjawab.
 - **Simulasi ujian**: 100 soal dalam 120 menit (2 jam), diambil sesuai proporsi topik, dengan timer, navigasi nomor soal, dan tanda ragu.
 - **Soal yang belum dijawab**: hanya soal yang belum pernah dijawab benar (belum dikerjakan, salah, atau ditandai ragu), jadi tidak mengulang soal yang sama terus. Soal yang sudah dijawab benar, dari latihan maupun simulasi, tidak muncul lagi.

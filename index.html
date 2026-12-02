@@ -250,6 +250,7 @@ const TNAME = Object.fromEntries(TOPICS);
 const CARDS = DATA.cards.map((c, i) => Object.assign({ id: i }, c));
 const SIM_N = 100, SIM_MIN = 120;
 const U23 = DATA.u23 || [], U23_MIN = Math.round(U23.length * SIM_MIN / SIM_N);
+let u23N = 20;
 const app = document.getElementById('app');
 
 /* ---------- storage ---------- */
@@ -368,9 +369,10 @@ function renderHome(){
   if (U23.length){
     const us = stats(U23);
     h += '<article class="mode wide"><span class="tag">' + U23.length + ' soal asli · ' + us.ok + ' benar</span><h3>Soal ujian 2023</h3>' +
-         '<p>Soal yang keluar di ujian Modul Muskuloskeletal angkatan 2023, lengkap dengan kunci dan pembahasan. Kerjakan berurutan dengan pembahasan langsung, atau sebagai ujian ' + U23_MIN + ' menit.</p><div class="row">' +
+         '<p>Soal yang keluar di ujian Modul Muskuloskeletal angkatan 2023, lengkap dengan kunci dan pembahasan. Soal diacak setiap kali mulai: latihan dengan pembahasan langsung, atau ujian ' + U23_MIN + ' menit.</p><div class="row">' +
          (sim && sim.kind === 'u23' ? '<button class="btn primary" data-act="sim-resume">' + (simLeft > 0 ? 'Lanjutkan ujian (sisa ' + fmtTime(simLeft) + ')' : 'Waktu habis, lihat hasil') + '</button><button class="btn ghost" data-act="sim-cancel">Batalkan</button>'
-            : '<button class="btn primary" data-act="u23-practice">Latihan berurutan</button><button class="btn" data-act="u23-exam">Ujian ' + U23_MIN + ' menit</button>') + '</div></article>';
+            : '<div class="seg" role="group" aria-label="Jumlah soal ujian 2023">' + [10, 20, 50, 0].map(k => '<button data-u23n="' + k + '" aria-pressed="' + (u23N === k) + '">' + (k || 'Semua') + '</button>').join('') + '</div>' +
+              '<button class="btn primary" data-act="u23-practice">Latihan acak</button><button class="btn" data-act="u23-exam">Ujian ' + U23_MIN + ' menit</button>') + '</div></article>';
   }
   h += '<article class="mode"><span class="tag">Semua topik</span><h3>Soal acak</h3><p>Campuran soal dari ' + TOPICS.length + ' topik. Pembahasan langsung muncul setelah menjawab.</p><div class="row">' +
        '<div class="seg" role="group" aria-label="Jumlah soal">' + [10, 20, 50, 0].map(k => '<button data-rnd="' + k + '" aria-pressed="' + (ui.rnd === k) + '">' + (k || 'Semua') + '</button>').join('') + '</div>' +
@@ -509,7 +511,7 @@ function drawSim(){
 }
 function startSim(kind){
   const now = Date.now();
-  const u = kind === 'u23', ids = u ? U23.slice() : drawSim(), min = u ? U23_MIN : SIM_MIN;
+  const u = kind === 'u23', ids = u ? shuffle(U23.slice()) : drawSim(), min = u ? U23_MIN : SIM_MIN;
   store.sim = { ids, ans: {}, flag: {}, ord: Object.fromEntries(ids.map(n => [n, makeOrd(n)])), i: 0, start: now, deadline: now + min * 60000, min, kind: u ? 'u23' : '' };
   save(); go({ view: 'sim' });
 }
@@ -653,6 +655,7 @@ app.addEventListener('click', e => {
   const t = e.target.closest('button, input'); if (!t || t.disabled) return;
   if (t.dataset.rnd !== undefined){ ui.rnd = +t.dataset.rnd; render(); return; }
   if (t.dataset.unr !== undefined){ unrN = +t.dataset.unr; render(); return; }
+  if (t.dataset.u23n !== undefined){ u23N = +t.dataset.u23n; render(); return; }
   if (t.dataset.opt){
     if (ui.view === 'practice') answerPractice(t.dataset.opt);
     else if (ui.view === 'sim'){ const s = store.sim, n = s.ids[s.i]; s.ans[n] = t.dataset.opt; save(); renderSim(); }
@@ -678,7 +681,7 @@ app.addEventListener('click', e => {
       if (store.sim){ confirmBox('Simulasi masih berjalan', 'Mulai simulasi baru akan membatalkan simulasi atau ujian yang sedang berjalan.', 'Mulai baru', () => startSim()); }
       else startSim();
       break;
-    case 'u23-practice': startPractice('Soal ujian 2023', U23.slice(), 'home'); break;
+    case 'u23-practice': { const ids = shuffle(U23.slice()); startPractice('Soal ujian 2023', u23N ? ids.slice(0, u23N) : ids, 'home'); break; }
     case 'u23-exam':
       if (store.sim){ confirmBox('Simulasi masih berjalan', 'Mulai ujian 2023 akan membatalkan simulasi yang sedang berjalan.', 'Mulai ujian', () => startSim('u23')); }
       else startSim('u23');
