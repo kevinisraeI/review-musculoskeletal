@@ -309,7 +309,7 @@ function stats(ids){
   for (const n of ids){ const p = store.p[n]; if (p && p.a){ ans++; if (p.ok) ok++; } }
   return { ans, ok, total: ids.length };
 }
-function unansweredIds(){ return Q.filter(q => { const p = store.p[q.n]; return !p || !p.a || !p.ok || p.r; }).map(q => q.n); }
+function unansweredIds(){ return Q.filter(q => { const p = store.p[q.n]; return !p || !p.a || !p.ok; }).map(q => q.n); }
 let unrN = 20;
 function reviewIds(){ return Q.filter(q => { const p = store.p[q.n]; return p && ((p.a && !p.ok) || p.r); }).map(q => q.n); }
 function toast(msg){
@@ -377,7 +377,7 @@ function renderHome(){
   h += '<article class="mode"><span class="tag">Semua topik</span><h3>Soal acak</h3><p>Campuran soal dari ' + TOPICS.length + ' topik. Pembahasan langsung muncul setelah menjawab.</p><div class="row">' +
        '<div class="seg" role="group" aria-label="Jumlah soal">' + [10, 20, 50, 0].map(k => '<button data-rnd="' + k + '" aria-pressed="' + (ui.rnd === k) + '">' + (k || 'Semua') + '</button>').join('') + '</div>' +
        '<button class="btn primary" data-act="rnd-start">Mulai</button></div></article>';
-  h += '<article class="mode"><span class="tag">' + (un ? un + ' soal tersisa' : 'Tuntas') + '</span><h3>Soal yang belum dijawab</h3><p>Soal yang belum pernah kamu jawab benar: belum dikerjakan, salah, atau ditandai ragu. Soal yang sudah dijawab benar tidak muncul lagi.</p><div class="row">' +
+  h += '<article class="mode"><span class="tag">' + (un ? un + ' soal tersisa' : 'Tuntas') + '</span><h3>Soal yang belum dijawab</h3><p>Soal yang belum pernah kamu jawab benar: belum dikerjakan atau dijawab salah. Soal yang sudah dijawab benar tidak muncul lagi, walaupun ditandai ragu; tanda ragu hanya penanda.</p><div class="row">' +
        (un ? '<div class="seg" role="group" aria-label="Jumlah soal belum dijawab">' + [10, 20, 50, 0].map(k => '<button data-unr="' + k + '" aria-pressed="' + (unrN === k) + '">' + (k || 'Semua') + '</button>').join('') + '</div>' +
              '<button class="btn primary" data-act="unr-start">Mulai</button>'
            : '<span class="muted" style="font-size:15px">Semua soal sudah kamu jawab benar.</span>') + '</div></article>';

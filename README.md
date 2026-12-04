@@ -7,7 +7,7 @@ Isi:
 - **Soal ujian 2023**: 91 soal yang keluar di ujian Modul Muskuloskeletal angkatan 2023, dikerjakan sebagai latihan acak (10, 20, 50, atau semua soal) dengan pembahasan langsung, atau sebagai ujian 109 menit dengan urutan acak. Tiap soal juga ada di topiknya dengan label "Ujian 2023".
 - **Soal acak**: 10, 20, 50, atau semua soal, dengan pembahasan langsung setelah menjawab.
 - **Simulasi ujian**: 100 soal dalam 120 menit (2 jam), diambil sesuai proporsi topik, dengan timer, navigasi nomor soal, dan tanda ragu. Ada juga **Simulasi ujian 2023**: 91 soal ujian 2023 ditambah 9 soal acak dari bank, semua dalam urutan acak, 120 menit.
-- **Soal yang belum dijawab**: hanya soal yang belum pernah dijawab benar (belum dikerjakan, salah, atau ditandai ragu), jadi tidak mengulang soal yang sama terus. Soal yang sudah dijawab benar, dari latihan maupun simulasi, tidak muncul lagi.
+- **Soal yang belum dijawab**: hanya soal yang belum pernah dijawab benar (belum dikerjakan atau salah; tanda ragu hanya penanda), jadi tidak mengulang soal yang sama terus. Soal yang sudah dijawab benar, dari latihan maupun simulasi, tidak muncul lagi.
 - **Ulang yang salah & ragu**: mengerjakan ulang soal yang pernah salah atau ditandai ragu.
 - **Flashcard**: 269 kartu fakta penting dari PPT, dengan tanda "sudah hafal".
 
